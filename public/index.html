@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GroomRoom — Dog grooming with Chis</title>
+<meta name="description" content="A one-dog-at-a-time grooming salon. Book online, pay a $30 deposit, settle the rest on the day.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2316382a'/%3E%3Cg fill='%23f7f3e9'%3E%3Cellipse cx='16' cy='21' rx='5.4' ry='4.5'/%3E%3Ccircle cx='8.8' cy='14.4' r='2.4'/%3E%3Ccircle cx='13.2' cy='10.6' r='2.4'/%3E%3Ccircle cx='18.8' cy='10.6' r='2.4'/%3E%3Ccircle cx='23.2' cy='14.4' r='2.4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css?v=2">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="GroomRoom home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16.6" rx="4.6" ry="3.9"/><circle cx="6.1" cy="11.5" r="2.4"/><circle cx="10.1" cy="7.6" r="2.4"/><circle cx="14.9" cy="7.6" r="2.4"/><circle cx="18.8" cy="11.5" r="2.4"/></svg>
+      </span>
+      <span>GroomRoom<span class="brand-sub">Dog grooming · Est. 2016</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="nav-link hide-mobile" href="#services">Services</a>
+      <a class="nav-link hide-mobile" href="#room">The room</a>
+      <a class="nav-link" href="/portal.html">My bookings</a>
+      <span data-account></span>
+      <a class="nav-cta" href="#book">Book a groom</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ================================================================ hero -->
+  <section class="hero">
+    <div class="page hero-grid">
+      <div class="hero-copy">
+        <span class="label label--clay">One dog at a time</span>
+        <h1 class="display">Good grooming<br>for <em>good dogs.</em></h1>
+        <p class="hero-lead">Chis has been grooming dogs for twelve years — quietly, one at a time, with no cages and no rush. Book online, pay a $30 deposit to hold your slot, and settle the rest on the day.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#book">Book a groom</a>
+          <a class="btn-quiet" href="/portal.html">Find an existing booking</a>
+        </div>
+        <dl class="hero-facts">
+          <div><dt>Open</dt><dd>Mon – Sun, 9–6</dd></div>
+          <div><dt>Deposit</dt><dd>$30, off the bill</dd></div>
+          <div><dt>Grooms</dt><dd>One at a time</dd></div>
+        </dl>
+      </div>
+      <figure class="hero-figure">
+        <img src="/hero-photo.jpg" alt="A groomed apricot poodle standing on the table at GroomRoom" width="768" height="1376">
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================================================================ booking -->
+  <section class="book-zone" id="book">
+    <div class="page">
+      <div class="book-head">
+        <div>
+          <span class="label">Book online</span>
+          <h2>Choose your groom.</h2>
+        </div>
+        <p class="deposit-note"><b>$30</b> <i>deposit holds your slot — refundable up to 24h before</i></p>
+      </div>
+
+      <div class="panel">
+        <ol class="steps" id="stepper">
+          <li class="step is-active" data-pip="1"><span class="n">1</span>Service &amp; time</li>
+          <li class="step" data-pip="2"><span class="n">2</span>Your dog</li>
+          <li class="step" data-pip="3"><span class="n">3</span>Deposit</li>
+        </ol>
+
+        <!-- step 1 -->
+        <section class="step-panel is-active" data-step="1" aria-label="Choose a service, day and time">
+          <div class="panel-body">
+            <div class="block">
+              <div class="block-head">
+                <span class="label">01 — Service</span>
+                <span class="hint" id="svc-hint">Pick one</span>
+              </div>
+              <div class="svc-list" id="service-list" role="radiogroup" aria-label="Grooming service"></div>
+            </div>
+
+            <div class="block">
+              <div class="block-head">
+                <span class="label">02 — Day</span>
+                <span class="hint">Next 14 days</span>
+              </div>
+              <div class="day-strip" id="date-strip" aria-label="Choose a date"></div>
+            </div>
+
+            <div class="block">
+              <div class="block-head">
+                <span class="label">03 — Time</span>
+                <span class="hint" id="slot-date-label"></span>
+              </div>
+              <div id="slot-area" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="summary">
+            <div class="summary-main" id="summary">
+              <div class="summary-line"><span class="muted">Choose a service and a time to continue.</span></div>
+            </div>
+            <div class="summary-total" id="summary-total"></div>
+            <button class="btn btn-primary" id="to-details" disabled>Continue</button>
+          </div>
+        </section>
+
+        <!-- step 2 -->
+        <section class="step-panel" data-step="2" aria-label="Your details">
+          <form class="panel-body" id="details-form" novalidate>
+            <div class="block">
+              <div class="block-head"><span class="label">04 — You</span></div>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="cust-name">Full name</label>
+                  <input class="input" id="cust-name" name="name" autocomplete="name" placeholder="Maya Patel">
+                </div>
+                <div class="field">
+                  <label for="cust-phone">Mobile</label>
+                  <input class="input" id="cust-phone" name="phone" type="tel" autocomplete="tel" placeholder="555 0142">
+                  <span class="hint">Your confirmation goes here.</span>
+                </div>
+                <div class="field">
+                  <label for="cust-email">Email <span class="opt">optional</span></label>
+                  <input class="input" id="cust-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+                </div>
+              </div>
+            </div>
+
+            <div class="block">
+              <div class="block-head"><span class="label">05 — Your dog</span></div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="dog-name">Name</label>
+                  <input class="input" id="dog-name" name="dog_name" placeholder="Biscuit">
+                </div>
+                <div class="field">
+                  <label for="dog-breed">Breed</label>
+                  <input class="input" id="dog-breed" name="breed" placeholder="Golden Retriever">
+                </div>
+                <div class="field full">
+                  <label>Size</label>
+                  <div class="seg" id="size-seg" role="group" aria-label="Dog size">
+                    <button type="button" data-size="Small">Small</button>
+                    <button type="button" data-size="Medium" class="on">Medium</button>
+                    <button type="button" data-size="Large">Large</button>
+                  </div>
+                </div>
+                <div class="field full">
+                  <label for="dog-notes">Anything Chis should know? <span class="opt">optional</span></label>
+                  <textarea class="textarea" id="dog-notes" name="notes" placeholder="Nervous with the hairdryer, dislikes having his paws touched…"></textarea>
+                </div>
+              </div>
+              <div class="field-error" id="details-error" role="alert"></div>
+            </div>
+
+            <div class="form-foot">
+              <button type="button" class="btn-quiet" data-back="1">← Back to times</button>
+              <button type="submit" class="btn btn-primary" id="to-deposit">Continue to deposit</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- step 3 -->
+        <section class="step-panel" data-step="3" aria-label="Pay deposit">
+          <div class="panel-body">
+            <div class="pay-grid">
+              <div>
+                <div class="order" id="order-card"></div>
+                <ul class="next">
+                  <li><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.4l3.1 3L13 4.8"/></svg></span>A confirmation text the moment the deposit clears</li>
+                  <li><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.4l3.1 3L13 4.8"/></svg></span>A reminder the day before, at <span id="reminder-time">the same time</span></li>
+                  <li><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.4l3.1 3L13 4.8"/></svg></span>Balance at the salon — card or cash</li>
+                </ul>
+              </div>
+
+              <div class="pay-card">
+                <div class="hold" id="hold-pill">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  <span id="hold-text">Holding your slot…</span>
+                </div>
+                <h3>Pay the deposit</h3>
+                <p class="sub">The slot is held for ten minutes while you pay.</p>
+
+                <div class="embedded-wrap" id="embedded-wrap" hidden>
+                  <div class="embedded-loading" id="embedded-loading">
+                    <span class="spinner spinner--ink" aria-hidden="true"></span>
+                    <span>Loading the secure payment form…</span>
+                  </div>
+                  <div id="embedded-checkout"></div>
+                </div>
+
+                <div class="frame-warning" id="frame-warning" hidden>
+                  <strong>You're viewing this inside a preview frame.</strong>
+                  Stripe refuses to load in a frame, so the card page can't open here.
+                  Open the salon in its own browser tab — the <b>↗</b> button on the preview —
+                  then pay. Your slot stays held.
+                  <span class="frame-warning-url"><code id="frame-url"></code></span>
+                </div>
+
+                <form id="pay-form" novalidate style="margin-top:18px">
+                  <div id="mock-fields">
+                  <div class="field" style="margin-bottom:14px">
+                    <label for="card-number">Card number</label>
+                    <div class="card-field">
+                      <input class="input" id="card-number" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242">
+                      <span class="card-brand" id="card-brand">CARD</span>
+                    </div>
+                  </div>
+                  <div class="pay-row">
+                    <div class="field">
+                      <label for="card-expiry">Expiry</label>
+                      <input class="input" id="card-expiry" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY">
+                    </div>
+                    <div class="field">
+                      <label for="card-cvc">CVC</label>
+                      <input class="input" id="card-cvc" inputmode="numeric" autocomplete="cc-csc" placeholder="123">
+                    </div>
+                  </div>
+                  </div>
+                  <p class="stripe-note" id="stripe-note" hidden>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width:15px;height:15px;vertical-align:-2px;margin-right:6px"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                    You'll pay on Stripe's secure page — card details never touch this site.
+                    <span class="stripe-test">Test mode · card 4242 4242 4242 4242</span>
+                  </p>
+                  <div class="pay-error hidden" id="pay-error" role="alert"></div>
+                  <div class="pay-net">
+                    <span class="muted">Due today</span>
+                    <strong id="pay-amount">$30</strong>
+                  </div>
+                  <button class="btn btn-primary btn-block" id="pay-btn" type="submit" style="margin-top:14px">Pay $30 deposit</button>
+                  <p class="secure">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                    Stripe test mode — no real money moves
+                  </p>
+                </form>
+
+                <p class="demo-hint">Test card <b>4242 4242 4242 4242</b>, any future expiry and any CVC. A card ending <b>0002</b> is declined.</p>
+              </div>
+            </div>
+
+            <div class="form-foot" style="border-top:0; padding-top:6px; margin-top:8px">
+              <button type="button" class="btn-quiet" data-back="2">← Back to details</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- step 4 -->
+        <section class="step-panel" data-step="4" aria-label="Booking confirmed">
+          <div class="panel-body">
+            <div class="confirm" id="confirm-area"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ services -->
+  <section class="section" id="services">
+    <div class="page">
+      <div class="section-head">
+        <div>
+          <span class="label">Services</span>
+          <h2>Everything on the menu.</h2>
+        </div>
+        <p>Every appointment includes a bath, a proper dry and a finish. The $30 deposit comes off the total; the balance is settled at the salon.</p>
+      </div>
+      <div class="price-list">
+        <div class="price-row">
+          <div><h3>Full groom</h3><p>Bath, haircut, blow-dry, nails and ears. The whole appointment.</p></div>
+          <div class="dur">90 min</div>
+          <div class="amt">$85</div>
+        </div>
+        <div class="price-row">
+          <div><h3>Bath &amp; tidy</h3><p>A good wash and dry, plus a face and paw tidy-up between full grooms.</p></div>
+          <div class="dur">60 min</div>
+          <div class="amt">$55</div>
+        </div>
+        <div class="price-row">
+          <div><h3>Nails &amp; ears</h3><p>Nail trim and ear clean. In and out in half an hour.</p></div>
+          <div class="dur">30 min</div>
+          <div class="amt">$35</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ the room -->
+  <section class="section" id="room">
+    <div class="page split">
+      <img src="/studio-photo.jpg" alt="The grooming table and shelf at GroomRoom" width="1376" height="768">
+      <div>
+        <span class="label">The room</span>
+        <h2>One dog at a time,<br>start to finish.</h2>
+        <p>There is one table, one groomer and no kennels. Your dog is booked for a slot that belongs entirely to them — no waiting in a cage, no queue of other dogs, no being passed between hands.</p>
+        <p>Chis works at the dog's pace. Nervous dogs get a break when they need one; older dogs get the gentler tools. If something isn't right, it gets fixed before you collect.</p>
+        <ul class="fact-list">
+          <li><span>Appointments</span><span>One dog at a time</span></li>
+          <li><span>Hours</span><span>Mon – Sun, 9am – 6pm</span></li>
+          <li><span>Deposit</span><span>$30, refundable up to 24h before</span></li>
+          <li><span>Late cancellations</span><span>Deposit is kept inside 24h</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ reviews -->
+  <section class="section">
+    <div class="page">
+      <div class="section-head">
+        <div>
+          <span class="label">From the book</span>
+          <h2>Regulars, mostly.</h2>
+        </div>
+        <p>Most of the diary is dogs who have been coming for years. These are a few notes from their people.</p>
+      </div>
+      <div class="reviews">
+        <figure class="review">
+          <blockquote>“Biscuit comes home calm, which never used to happen anywhere else. Chis just gets him.”</blockquote>
+          <figcaption><b>Maya P.</b>Biscuit — golden retriever, every six weeks</figcaption>
+        </figure>
+        <figure class="review">
+          <blockquote>“Mochi is anxious and I used to dread grooming day. Now she trots in ahead of me.”</blockquote>
+          <figcaption><b>Aisha R.</b>Mochi — maltipoo, since 2021</figcaption>
+        </figure>
+        <figure class="review">
+          <blockquote>“No cages, no queues, no surprises on the price. Booked, paid, done.”</blockquote>
+          <figcaption><b>Tom N.</b>Pepper — miniature schnauzer, monthly</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="page">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16.6" rx="4.6" ry="3.9"/><circle cx="6.1" cy="11.5" r="2.4"/><circle cx="10.1" cy="7.6" r="2.4"/><circle cx="14.9" cy="7.6" r="2.4"/><circle cx="18.8" cy="11.5" r="2.4"/></svg>
+          </span>
+          <span>GroomRoom<span class="brand-sub">Dog grooming · Est. 2016</span></span>
+        </a>
+        <p>A small grooming room run by Chis. One dog at a time, with no cages and no rush.</p>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li>14 Hillside Road</li>
+          <li>Open Mon – Sun</li>
+          <li>9am – 6pm</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:5550100">555-0100</a></li>
+          <li><a href="mailto:hello@groomroom.example">hello@groomroom.example</a></li>
+          <li><a href="/portal.html">My bookings</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Good to know</h4>
+        <ul>
+          <li>$30 deposit holds your slot</li>
+          <li>Refundable up to 24h before</li>
+          <li>Balance paid at the salon</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 GroomRoom</span>
+      <span>Booking system demo — deposits run on Stripe test mode</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/common.js?v=2"></script>
+<script src="/book.js?v=2"></script>
+<script>GR.mountAccount();</script>
+</body>
+</html>

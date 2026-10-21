@@ -1,0 +1,20 @@
+{
+  "name": "groomroom",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node serve.js",
+    "seed": "node seed.js",
+    "db:push": "node supabase/apply-schema.js",
+    "db:probe": "node supabase/probe.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "Dog grooming booking app for GroomRoom \u2014 Node stdlib only, Supabase-backed.",
+  "dependencies": {},
+  "optionalDependencies": {
+    "better-sqlite3": "^12.11.1",
+    "pg": "^8.12.0"
+  }
+}

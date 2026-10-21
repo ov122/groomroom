@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirming payment — GroomRoom</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2316382a'/%3E%3Cg fill='%23f7f3e9'%3E%3Cellipse cx='16' cy='21' rx='5.4' ry='4.5'/%3E%3Ccircle cx='8.8' cy='14.4' r='2.4'/%3E%3Ccircle cx='13.2' cy='10.6' r='2.4'/%3E%3Ccircle cx='18.8' cy='10.6' r='2.4'/%3E%3Ccircle cx='23.2' cy='14.4' r='2.4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css?v=2">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="GroomRoom home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16.6" rx="4.6" ry="3.9"/><circle cx="6.1" cy="11.5" r="2.4"/><circle cx="10.1" cy="7.6" r="2.4"/><circle cx="14.9" cy="7.6" r="2.4"/><circle cx="18.8" cy="11.5" r="2.4"/></svg>
+      </span>
+      <span>GroomRoom<span class="brand-sub">Dog grooming · Est. 2016</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="nav-link" href="/portal.html">My bookings</a>
+      <span data-account></span>
+      <a class="nav-cta" href="/#book">Book a groom</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <div class="narrow pay-return" id="pay-return">
+    <div class="callback-state" id="state-working">
+      <span class="spinner spinner--ink" aria-hidden="true"></span>
+      <h1 class="callback-h1">Checking your payment…</h1>
+      <p class="callback-sub">Talking to Stripe. This takes a second — don't close the tab.</p>
+    </div>
+
+    <div id="state-done" hidden></div>
+  </div>
+</main>
+
+<footer class="foot foot--slim"><div class="page"><p>GroomRoom · one dog at a time · <a href="tel:5550100">555-0100</a></p></div></footer>
+
+<script src="/common.js?v=2"></script>
+<script src="/pay-return.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in — GroomRoom</title>
+<meta name="description" content="Sign in to GroomRoom with a code sent to your email.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2316382a'/%3E%3Cg fill='%23f7f3e9'%3E%3Cellipse cx='16' cy='21' rx='5.4' ry='4.5'/%3E%3Ccircle cx='8.8' cy='14.4' r='2.4'/%3E%3Ccircle cx='13.2' cy='10.6' r='2.4'/%3E%3Ccircle cx='18.8' cy='10.6' r='2.4'/%3E%3Ccircle cx='23.2' cy='14.4' r='2.4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css?v=2">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="GroomRoom home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16.6" rx="4.6" ry="3.9"/><circle cx="6.1" cy="11.5" r="2.4"/><circle cx="10.1" cy="7.6" r="2.4"/><circle cx="14.9" cy="7.6" r="2.4"/><circle cx="18.8" cy="11.5" r="2.4"/></svg>
+      </span>
+      <span>GroomRoom<span class="brand-sub">Dog grooming · Est. 2016</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="nav-link" href="/">Salon</a>
+      <a class="nav-cta" href="/#book">Book a groom</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="page">
+      <div class="narrow">
+        <span class="label">Your account</span>
+        <h1 class="display">Sign in.</h1>
+        <p>Bookings, dogs and receipts in one place — no password to remember. We'll email you a short sign-in code.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="auth-zone">
+    <div class="page">
+      <div class="narrow">
+        <div class="auth-notice" id="auth-notice" role="status" hidden></div>
+
+        <div class="auth-card">
+
+          <!-- step 1: email -->
+          <div id="step-email">
+            <button class="google-btn" id="google-btn" type="button" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18">
+                <path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.46a5.53 5.53 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.56-5.17 3.56-8.81z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.92l-3.88-3c-1.08.72-2.45 1.15-4.06 1.15-3.13 0-5.78-2.11-6.73-4.96H1.26v3.09A12 12 0 0 0 12 24z"/>
+                <path fill="#FBBC05" d="M5.27 14.27a7.2 7.2 0 0 1 0-4.54V6.64H1.26a12 12 0 0 0 0 10.72l4.01-3.09z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.26 6.64l4.01 3.09C6.22 6.88 8.87 4.75 12 4.75z"/>
+              </svg>
+              Continue with Google
+            </button>
+
+            <div class="auth-divider" id="google-divider" hidden><span>or</span></div>
+
+            <form id="email-form" novalidate>
+              <div class="field">
+                <label for="auth-email">Email</label>
+                <input class="input" id="auth-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+                <span class="hint">Customers and the salon owner use the same form.</span>
+              </div>
+              <div class="field-error" id="email-error" role="alert"></div>
+              <button class="btn btn-primary btn-block btn-lg" id="email-btn" type="submit" style="margin-top:18px">Email me a code</button>
+
+              <div class="auth-or" id="demo-or"><span>or, on this demo</span></div>
+              <button class="btn btn-secondary btn-block btn-lg" id="demo-btn" type="button">
+                Show me a code instead — no email
+              </button>
+              <p class="auth-tip" id="demo-tip" style="margin-top:10px">
+                Enter your email above, then press this. The code is
+                generated straight away, because the free demo mailer is
+                rate-limited.
+              </p>
+              <p class="auth-tip">
+                The email contains a <b>short number</b> — type it on the next screen.
+                Don't use a "Log in" button if one appears; those links expire.
+              </p>
+            </form>
+          </div>
+
+          <!-- step 2: code -->
+          <div id="step-code" hidden>
+            <button class="auth-back" id="back-btn" type="button">← Use a different email</button>
+            <h2 class="auth-h2" id="step-code-h2">Check your email.</h2>
+            <p class="auth-sub" id="step-code-sub">We sent a sign-in code to <b id="code-email">you@example.com</b>. It expires after a while — request a fresh one if it goes stale.</p>
+
+            <form id="code-form" novalidate>
+              <div class="field">
+                <label for="otp">Code from the email</label>
+                <input class="input otp-input" id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="00000000" aria-describedby="code-error">
+                <span class="hint">Six or eight digits — whatever the email shows.</span>
+              </div>
+              <div class="demo-code-box" id="demo-code-box" hidden>
+                <span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">Your demo code</span>
+                <span class="code">00000000</span>
+                <span class="note">No email sent — type this in, or it's already filled in below.</span>
+              </div>
+              <div class="field-error" id="code-error" role="alert"></div>
+              <button class="btn btn-primary btn-block btn-lg" id="code-btn" type="submit" style="margin-top:18px">Sign in</button>
+              <p class="auth-resend">Didn't get it? <button type="button" id="resend-btn">Send another code</button></p>
+            </form>
+          </div>
+
+        </div>
+
+        <p class="auth-foot">
+          Signing in isn't required to book — you can still book with just your mobile number.
+          <a href="/#book">Book as a guest</a>.
+        </p>
+        <p class="auth-foot auth-foot--quiet" id="owner-hint">
+          Salon owner? <a href="/dashboard.html">The diary is here</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot foot--slim">
+  <div class="page">
+    <div class="foot-base">
+      <span>© 2026 GroomRoom</span>
+      <span>Accounts powered by Supabase — codes are emailed, never texted</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/common.js?v=2"></script>
+<script src="/login.js?v=2"></script>
+</body>
+</html>

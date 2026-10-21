@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My bookings — GroomRoom</title>
+<meta name="description" content="Look up your GroomRoom appointments with your mobile number and cancel or move a groom.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2316382a'/%3E%3Cg fill='%23f7f3e9'%3E%3Cellipse cx='16' cy='21' rx='5.4' ry='4.5'/%3E%3Ccircle cx='8.8' cy='14.4' r='2.4'/%3E%3Ccircle cx='13.2' cy='10.6' r='2.4'/%3E%3Ccircle cx='18.8' cy='10.6' r='2.4'/%3E%3Ccircle cx='23.2' cy='14.4' r='2.4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css?v=2">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="GroomRoom home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16.6" rx="4.6" ry="3.9"/><circle cx="6.1" cy="11.5" r="2.4"/><circle cx="10.1" cy="7.6" r="2.4"/><circle cx="14.9" cy="7.6" r="2.4"/><circle cx="18.8" cy="11.5" r="2.4"/></svg>
+      </span>
+      <span>GroomRoom<span class="brand-sub">Dog grooming · Est. 2016</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="nav-link hide-mobile" href="/">Home</a>
+      <a class="nav-link active" href="/portal.html">My bookings</a>
+      <span data-account></span>
+      <a class="nav-cta" href="/#book">Book a groom</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="narrow">
+      <span class="label">My bookings</span>
+      <h1 class="display">Find your appointment.</h1>
+      <p>Enter the mobile number you booked with. No account and no password — just your appointments and the cancellation options that apply to them.</p>
+    </div>
+  </section>
+
+  <section class="signed-in" id="signed-in-bar" hidden>
+    <div class="narrow">
+      <div class="signed-in-row">
+        <div>
+          <span class="label">Signed in</span>
+          <p class="signed-in-who"><b id="account-name"></b><span id="account-email"></span></p>
+        </div>
+        <div class="signed-in-actions">
+          <a class="btn btn-secondary btn-sm" href="/#book">Book a groom</a>
+          <button class="btn-quiet" type="button" id="logout-btn">Log out</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lookup" id="lookup-zone">
+    <div class="narrow">
+      <form id="lookup-form" novalidate>
+        <label class="label" for="lookup-phone">Mobile number</label>
+        <div class="lookup-row">
+          <input class="input" id="lookup-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="555 0142">
+          <button class="btn btn-primary" type="submit" id="lookup-btn">Find bookings</button>
+        </div>
+        <div class="lookup-error hidden" id="lookup-error" role="alert"></div>
+        <p class="lookup-help">Trying the demo? <button type="button" id="use-demo">Use 555-0142</button> — Maya's number.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="results" id="results" hidden>
+    <div class="narrow">
+      <div class="results-head">
+        <div>
+          <h2 id="results-title">Upcoming grooms</h2>
+          <p class="who" id="results-who"></p>
+        </div>
+        <a class="btn btn-secondary btn-sm" href="/#book">Book another groom</a>
+      </div>
+      <div id="bookings-groups"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="page">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16.6" rx="4.6" ry="3.9"/><circle cx="6.1" cy="11.5" r="2.4"/><circle cx="10.1" cy="7.6" r="2.4"/><circle cx="14.9" cy="7.6" r="2.4"/><circle cx="18.8" cy="11.5" r="2.4"/></svg>
+          </span>
+          <span>GroomRoom<span class="brand-sub">Dog grooming · Est. 2016</span></span>
+        </a>
+        <p>A small grooming room run by Chis. One dog at a time.</p>
+      </div>
+      <div><h4>Visit</h4><ul><li>14 Hillside Road</li><li>Mon – Sun, 9–6</li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:5550100">555-0100</a></li><li><a href="mailto:hello@groomroom.example">hello@groomroom.example</a></li></ul></div>
+      <div><h4>Good to know</h4><ul><li>$29 deposit holds your slot</li><li>Refundable up to 24h before</li></ul></div>
+    </div>
+    <div class="foot-base"><span>© 2026 GroomRoom</span><span>Booking system demo</span></div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="cancel-modal" role="dialog" aria-modal="true" aria-labelledby="cancel-title">
+  <div class="modal" style="max-width:460px">
+    <div class="modal-head">
+      <div>
+        <h2 id="cancel-title">Cancel this appointment?</h2>
+        <p>The slot goes back into the diary straight away.</p>
+      </div>
+      <button class="modal-close" data-close-modal aria-label="Close" type="button">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="cancel-details" style="font-size:13.5px; color:var(--ink-2); line-height:1.6"></div>
+      <div class="refund-note" id="refund-note" style="margin-top:14px; font-size:12.5px; padding:10px 12px; border-radius:6px"></div>
+      <div class="modal-error" id="cancel-error" role="alert"></div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" data-close-modal type="button">Keep it</button>
+        <button class="btn btn-danger" id="cancel-confirm" type="button">Cancel appointment</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-stack"></div>
+
+<script src="/common.js?v=2"></script>
+<script src="/portal.js?v=2"></script>
+<script>GR.mountAccount();</script>
+</body>
+</html>

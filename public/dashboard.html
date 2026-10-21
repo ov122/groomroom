@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — GroomRoom</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230f2a1f'/%3E%3Cg fill='%23f7f3e9'%3E%3Cellipse cx='16' cy='21' rx='5.4' ry='4.5'/%3E%3Ccircle cx='8.8' cy='14.4' r='2.4'/%3E%3Ccircle cx='13.2' cy='10.6' r='2.4'/%3E%3Ccircle cx='18.8' cy='10.6' r='2.4'/%3E%3Ccircle cx='23.2' cy='14.4' r='2.4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css?v=2">
+</head>
+<body class="owner">
+
+<header class="nav owner-nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="GroomRoom home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16.6" rx="4.6" ry="3.9"/><circle cx="6.1" cy="11.5" r="2.4"/><circle cx="10.1" cy="7.6" r="2.4"/><circle cx="14.9" cy="7.6" r="2.4"/><circle cx="18.8" cy="11.5" r="2.4"/></svg>
+      </span>
+      <span>GroomRoom<span class="brand-sub">Salon manager</span></span>
+    </a>
+    <span class="owner-tag">Owner</span>
+    <span class="data-pill" id="data-pill" title="Where this diary is stored"></span>
+    <span style="flex:1"></span>
+    <a class="nav-link" href="/" style="font-size:12.5px">Salon site ↗</a>
+    <button class="btn btn-secondary btn-sm hidden" id="logout" type="button">Log out</button>
+  </div>
+</header>
+
+<div class="gate" id="gate">
+  <form class="gate-card" id="login-form" novalidate>
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16.6" rx="4.6" ry="3.9"/><circle cx="6.1" cy="11.5" r="2.4"/><circle cx="10.1" cy="7.6" r="2.4"/><circle cx="14.9" cy="7.6" r="2.4"/><circle cx="18.8" cy="11.5" r="2.4"/></svg>
+    </span>
+    <h1>The salon book</h1>
+    <p>Enter your PIN to see today's appointments, deposits and dogs.</p>
+    <label class="sr-only" for="pin">Owner PIN</label>
+    <input class="input pin-input" id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" placeholder="••••">
+    <div class="field-error" id="pin-error" role="alert"></div>
+    <button class="btn btn-primary btn-block" id="unlock" type="submit" style="margin-top:14px">Unlock</button>
+    <p class="gate-note" id="gate-who"></p>
+    <div class="gate-or"><span>or</span></div>
+    <a class="btn btn-secondary btn-block" href="/login.html?next=/dashboard.html">Sign in with email</a>
+    <p class="gate-note">Demo PIN <b>1234</b> · the PIN still works as a fallback</p>
+  </form>
+</div>
+
+<main class="owner-main page hidden" id="app">
+  <div class="owner-head">
+    <div>
+      <span class="label">The diary</span>
+      <h1 id="page-title">Today</h1>
+    </div>
+    <div class="owner-tools">
+      <div class="daynav" aria-label="Change day">
+        <button id="day-prev" type="button" aria-label="Previous day">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <span class="when" id="date-label"></span>
+        <button id="day-next" type="button" aria-label="Next day">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <button id="day-today" type="button">Today</button>
+      </div>
+      <button class="btn btn-primary btn-sm" id="add-btn" type="button">Add booking</button>
+    </div>
+  </div>
+
+  <nav class="tabs" aria-label="Dashboard sections">
+    <button class="tab active" data-tab="today" type="button">Today</button>
+    <button class="tab" data-tab="week" type="button">Week</button>
+    <button class="tab" data-tab="bookings" type="button">Bookings</button>
+    <button class="tab" data-tab="customers" type="button">Customers</button>
+    <button class="tab" data-tab="texts" type="button">Texts</button>
+  </nav>
+
+  <section class="owner-panel" data-panel="today">
+    <div class="stats" id="stats"></div>
+    <div class="agenda" id="agenda"></div>
+  </section>
+
+  <section class="owner-panel hidden" data-panel="week">
+    <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:12px; flex-wrap:wrap">
+      <h2 style="font-family:var(--serif); font-size:20px" id="week-label"></h2>
+      <span class="tiny muted">Click a day to open it</span>
+    </div>
+    <div class="week" id="week-grid"></div>
+  </section>
+
+  <section class="owner-panel hidden" data-panel="bookings">
+    <div class="panel-card">
+      <div class="panel-head">
+        <h2>All bookings</h2>
+        <div class="panel-tools">
+          <input class="input search" id="b-search" type="search" placeholder="Search dog, customer, phone or ref" aria-label="Search bookings">
+          <select class="select" id="b-status" aria-label="Filter by status">
+            <option value="">All statuses</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="completed">Completed</option>
+            <option value="no_show">No-show</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th>When</th><th>Dog</th><th>Customer</th><th>Service</th><th>Status</th><th>Deposit</th><th class="right">Actions</th></tr>
+          </thead>
+          <tbody id="b-rows"></tbody>
+        </table>
+      </div>
+      <div id="b-empty" class="hidden" style="padding:36px; text-align:center; color:var(--muted); font-size:13px">No bookings match that search.</div>
+    </div>
+  </section>
+
+  <section class="owner-panel hidden" data-panel="customers">
+    <div class="panel-card">
+      <div class="panel-head">
+        <h2>Customers &amp; dogs</h2>
+        <span class="tiny muted" id="cust-count"></span>
+      </div>
+      <div class="cust-grid" id="cust-grid"></div>
+    </div>
+  </section>
+
+  <section class="owner-panel hidden" data-panel="texts">
+    <div class="panel-card">
+      <div class="panel-head">
+        <h2>Text messages</h2>
+        <button class="mini-btn" id="texts-refresh" type="button">Refresh</button>
+      </div>
+      <div class="msg-list" id="msg-list"></div>
+      <p class="texts-note"><b>Demo mode:</b> SMS delivery is simulated. Every confirmation, reminder and cancellation is logged here exactly as it would leave the salon — swapping in Twilio only changes the sending step.</p>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="add-modal" role="dialog" aria-modal="true" aria-labelledby="add-title">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h2 id="add-title">Add a booking</h2>
+        <p>For phone-in regulars. The slot is still checked against the diary.</p>
+      </div>
+      <button class="modal-close" data-close-modal type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="add-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="ab-name">Customer</label>
+            <input class="input" id="ab-name" placeholder="Priya Shah">
+          </div>
+          <div class="field">
+            <label for="ab-phone">Mobile</label>
+            <input class="input" id="ab-phone" type="tel" placeholder="555 0128">
+          </div>
+          <div class="field">
+            <label for="ab-dog">Dog</label>
+            <input class="input" id="ab-dog" placeholder="Coco">
+          </div>
+          <div class="field">
+            <label for="ab-breed">Breed</label>
+            <input class="input" id="ab-breed" placeholder="Cavapoo">
+          </div>
+          <div class="field">
+            <label for="ab-service">Service</label>
+            <select class="select" id="ab-service"></select>
+          </div>
+          <div class="field">
+            <label for="ab-size">Size</label>
+            <select class="select" id="ab-size">
+              <option>Small</option>
+              <option selected>Medium</option>
+              <option>Large</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ab-date">Date</label>
+            <input class="input" id="ab-date" type="date">
+          </div>
+          <div class="field">
+            <label for="ab-time">Time <span class="opt" id="ab-time-note"></span></label>
+            <select class="select" id="ab-time"></select>
+          </div>
+          <div class="field full">
+            <label for="ab-notes">Notes <span class="opt">optional</span></label>
+            <textarea class="textarea" id="ab-notes" placeholder="Phoned in. Collect the deposit at the appointment."></textarea>
+          </div>
+        </div>
+        <div class="modal-error" id="ab-error" role="alert"></div>
+        <div class="modal-foot">
+          <button class="btn btn-secondary" type="button" data-close-modal>Cancel</button>
+          <button class="btn btn-primary" id="ab-submit" type="submit">Add booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="toast-stack"></div>
+
+<script src="/common.js?v=2"></script>
+<script src="/dashboard.js?v=2"></script>
+</body>
+</html>
