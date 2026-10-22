@@ -1,6 +1,56 @@
 # GroomRoom
 
-Booking app for Chis's one-chair dog grooming salon. Customers pick a free slot, pay a $30 deposit, and get texted a reminder the day before. Built to the brief in [`../PLAN.md`](../PLAN.md).
+A production-shaped booking system for a one-chair dog grooming salon. Customers
+pick a free slot, pay a **$30 deposit** through Stripe, and get a text reminder
+the day before. The salon owner works from a private dashboard.
+
+**[Live demo →](https://groomroom-one.vercel.app)** · installable as an Android app (PWA)
+
+![GroomRoom home page](docs/screenshots/01-home.png)
+
+## What this project demonstrates
+
+A full vertical slice of a real web product — not a UI mock-up.
+
+| Area | Implementation |
+|---|---|
+| **Frontend** | Hand-written HTML/CSS/JS, no framework, no build step. Responsive down to 360 px, verified at Pixel 7 viewport with zero horizontal overflow. Installable PWA with offline shell. |
+| **Backend** | Node HTTP server built on the standard library only — `micro-http.js` is a ~330-line Express-compatible router (routing, `:params`, JSON bodies, static files, error handling). Zero required dependencies. |
+| **Database** | Supabase (Postgres) over PostgREST. Four tables, atomic slot-locking, expired-hold sweeping. SQLite backend behind the same interface for offline work. |
+| **Payments** | Stripe Checkout, embedded in-page. The server re-reads the session with the secret key before a booking is marked paid — the browser is never trusted. |
+| **Auth** | Supabase GoTrue email codes, signed HMAC session cookie, role separation (`customer` vs `owner`), tamper-tested. |
+| **SMS** | Twilio REST API. Confirmation, day-before reminder and cancellation texts, with a logged fallback when no sender is configured. |
+| **Deployment** | Vercel serverless + Vercel Cron for the reminder sweep. Git-based deploys from a private GitHub repo. |
+| **Testing** | Playwright browser flows (desktop + mobile), API contract tests, tamper and brute-force checks, secret scanning in git history. |
+
+### Engineering decisions worth a look
+
+- **No framework, deliberately.** `micro-http.js` was written to replace Express after the dev sandbox kept wiping `node_modules`. The app now starts with nothing installed — a useful constraint that made the HTTP layer explicit.
+- **Payments verified server-side.** `POST /api/bookings/:id/confirm-checkout` re-reads the Stripe session; a hand-edited `?session_id=` cannot confirm a booking for free.
+- **Slot locking is atomic.** `confirmPayment` is a conditional `PATCH` (`status=eq.pending`), so two simultaneous checkouts cannot both win.
+- **The mock processor is hard-disabled** once a real Stripe key exists, so a stale browser tab cannot record a fake payment.
+- **Serverless-aware.** Background timers are replaced by a cron endpoint on Vercel; the module exports a `(req, res)` handler instead of always calling `listen()`.
+
+![Booking flow](docs/screenshots/02-booking.png)
+
+## Screens
+
+| | |
+|---|---|
+| ![Owner gate](docs/screenshots/03-owner-gate.png) | ![Mobile](docs/screenshots/04-mobile.png) |
+| Owner dashboard behind a PIN gate | Installed on Android, standalone display |
+
+## Installing on Android
+
+The site is a PWA, so it installs like a native app — no Play Store, no APK.
+
+1. Open the live link in Chrome
+2. Tap **Install app** (or ⋮ → *Add to Home screen*)
+3. It lands in the app drawer, launches fullscreen, keeps its own icon
+
+`manifest.webmanifest` + `sw.js` handle this. The service worker caches the app
+shell only — `/api/*` is never cached, because stale slots or a stale "you're
+booked" page would be worse than no page.
 
 ## Just want to click around? (no install)
 

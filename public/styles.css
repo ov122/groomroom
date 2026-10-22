@@ -864,3 +864,54 @@ table.data { width: 100%; border-collapse: collapse; font-size: 13px; }
 /* secondary action under the receipt buttons */
 .confirm-again { max-width: 360px; margin: 12px auto 0; }
 .pay-return .confirm-again { margin-left: auto; margin-right: auto; }
+
+/* ---- installable app (PWA) -------------------------------------------- */
+.pwa-install {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border: 1px solid rgba(247, 243, 233, .22);
+  border-radius: 999px;
+  background: var(--green, #16382a);
+  color: var(--cream, #f7f3e9);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  box-shadow: 0 8px 24px rgba(22, 56, 42, .28), 0 2px 6px rgba(22, 56, 42, .18);
+  cursor: pointer;
+  animation: pwa-rise .45s cubic-bezier(.2, .7, .3, 1) both;
+}
+.pwa-install svg { width: 15px; height: 15px; }
+.pwa-install:active { transform: translateX(-50%) scale(.97); }
+@keyframes pwa-rise { from { opacity: 0; transform: translate(-50%, 14px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+.pwa-ios-hint {
+  position: fixed;
+  left: 12px; right: 12px;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  padding: 13px 40px 13px 16px;
+  border-radius: 12px;
+  background: #1a1a17;
+  color: #f7f3e9;
+  font-size: 13.5px;
+  line-height: 1.5;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+}
+.pwa-ios-hint b { color: #fff; }
+.pwa-ios-hint button {
+  position: absolute; top: 6px; right: 6px;
+  width: 28px; height: 28px; border: 0; border-radius: 50%;
+  background: transparent; color: #cfcabb; font-size: 20px; line-height: 1; cursor: pointer;
+}
+
+@media (display-mode: standalone) {
+  .pwa-install, .pwa-ios-hint { display: none !important; }
+}
