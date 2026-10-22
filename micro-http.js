@@ -179,6 +179,9 @@ function express() {
     return app;
   };
 
+  /** Call this from a platform that hands you (req, res) — see api/index.js. */
+  app.handle = (req, res) => handle(req, res);
+
   app.listen = (port, host, callback) => {
     const server = http.createServer((req, res) => handle(req, res));
     listenArgs = { port, host, callback };
@@ -300,6 +303,9 @@ express.json = (options = {}) => {
   const limit = options.limit || 1024 * 1024;
   return function jsonBody(req, res, next) {
     if (req.method === 'GET' || req.method === 'HEAD') return next();
+    // Some platforms (Vercel) parse JSON before calling the handler. Reading a
+    // already-drained stream would wait for 'end' forever, so trust theirs.
+    if (req.body !== undefined && req.body !== null && typeof req.body === 'object') return next();
     const type = String(req.headers['content-type'] || '');
     if (!type.includes('application/json')) return next();
 

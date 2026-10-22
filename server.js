@@ -869,8 +869,29 @@ async function runJobs() {
   }
 }
 
-runJobs();
-setInterval(runJobs, 15000);
+// A serverless platform freezes the process between requests, so a timer there
+// is pointless — cron hits /api/cron/jobs instead (see vercel.json).
+const SERVERLESS = Boolean(process.env.VERCEL);
+if (!SERVERLESS) {
+  runJobs();
+  setInterval(runJobs, 15000);
+}
+
+// Cron entry point: expires stale holds and sends due reminders.
+// Vercel Cron calls it with a bearer token so it cannot be triggered by randoms.
+app.get('/api/cron/jobs', async (req, res, next) => {
+  try {
+    const secret = process.env.CRON_SECRET;
+    if (secret && req.get('authorization') !== `Bearer ${secret}`) {
+      throw httpError(401, 'Not authorised.');
+    }
+    if (req.query.run !== '1' && !secret) throw httpError(403, 'Set CRON_SECRET to enable.');
+    await runJobs();
+    res.json({ ok: true, ran_at: nowIso() });
+  } catch (err) {
+    next(err);
+  }
+});
 
 // ---------------------------------------------------------------- errors
 
@@ -885,8 +906,14 @@ app.use((err, req, res, next) => {
   res.status(status).json({ error: err.message || 'Something went wrong.' });
 });
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`GroomRoom running at http://localhost:${PORT}  (owner PIN: ${OWNER_PIN})`);
-  console.log(`Data: ${store.driver}${store.driver === 'supabase' ? ` → ${process.env.SUPABASE_URL}` : ''}`);
-  console.log(`Timezone: ${process.env.TZ} — today is ${todayStr()}`);
-});
+// Local development: start a real HTTP server. On Vercel the platform imports
+// this module and calls app.handle() instead (see api/index.js).
+if (require.main === module) {
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`GroomRoom running at http://localhost:${PORT}  (owner PIN: ${OWNER_PIN})`);
+    console.log(`Data: ${store.driver}${store.driver === 'supabase' ? ` → ${process.env.SUPABASE_URL}` : ''}`);
+    console.log(`Timezone: ${process.env.TZ} — today is ${todayStr()}`);
+  });
+}
+
+module.exports = app;
