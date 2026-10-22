@@ -916,4 +916,12 @@ if (require.main === module) {
   });
 }
 
-module.exports = app;
+// Vercel's zero-config Node runtime takes server.js as the entrypoint and
+// expects a (req, res) handler — so export a function, with `app` hung off it
+// for the local server and for tests.
+function handler(req, res) {
+  return app.handle(req, res);
+}
+
+module.exports = handler;
+module.exports.app = app;

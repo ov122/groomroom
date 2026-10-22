@@ -13,6 +13,6 @@
  *   - SQLite is unavailable, so Supabase must be configured via env vars
  */
 
-const app = require('../server');
+const handler = require('../server');
 
-module.exports = (req, res) => app.handle(req, res);
+module.exports = handler;
